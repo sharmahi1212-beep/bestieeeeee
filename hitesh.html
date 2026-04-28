@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+/* Card */
+.card{
+  width:90%;
+  max-width:360px;
+  background:#fff;
+  border-radius:22px;
+  padding:25px;
+  text-align:center;
+  animation:pop 1s ease;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.cake{
+  font-size:72px;
+  animation:bounce 2s infinite;
+}
+
+h1{
+  margin:10px 0;
+  color:#ff4d6d;
+  font-size:26px;
+  animation:glow 1.5s infinite alternate;
+}
+
+.name{
+  font-weight:bold;
+  color:#333;
+}
+
+p{
+  font-size:16px;
+  color:#555;
+  margin:10px 0 18px;
+}
+
+.btn{
+  display:block;
+  width:100%;
+  padding:12px;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  border-radius:25px;
+  font-size:16px;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:14px;
+  top:-20px;
+  animation:fall linear infinite;
+  opacity:.9;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* Animations */
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+@keyframes glow{
+  from{text-shadow:0 0 6px #ff4d6d}
+  to{text-shadow:0 0 18px #ff7eb3}
+}
+@keyframes pop{
+  from{transform:scale(.6);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday <span class="name" id="name">Friend</span>!</h1>
+  <p>আজকের দিনটা হোক হাসি, ভালোবাসা আর সারপ্রাইজে ভরা 💖</p>
+
+  <a class="btn" id="waBtn" href="#">
+    Send Wish on WhatsApp 💚
+  </a>
+</div>
+
+<script>
+// Name from URL: ?name=Rahim
+const params = new URLSearchParams(window.location.search);
+const name = params.get("krupali") || "Friend";
+document.getElementById("krupali").innerText = name;
+
+// WhatsApp link
+const msg = `Happy Birthday ${krupali}! 🎉🎂 Wish you all the happiness.`;
+document.getElementById("waBtn").href =
+  "https://wa.me/?text=" + encodeURIComponent(msg);
+
+// Confetti generator
+const colors = ["#ff4d6d","#ffd166","#06d6a0","#4dabf7","#c77dff"];
+for(let i=0;i<40;i++){
+  const c = document.createElement("div");
+  c.className = "confetti";
+  c.style.left = Math.random()*100 + "vw";
+  c.style.background = colors[Math.floor(Math.random()*colors.length)];
+  c.style.animationDuration = 3 + Math.random()*3 + "s";
+  c.style.animationDelay = Math.random()*2 + "s";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
